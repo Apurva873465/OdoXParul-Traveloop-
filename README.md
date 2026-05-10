@@ -2,7 +2,7 @@
 
 An AI-powered travel planning web app for planning multi-city trips with itinerary building, budget tracking, packing lists, notes, and AI trip generation.
 
-> 📁 **Full project zip file:** [Download from Google Drive](https://drive.google.com/file/d/1pVMe-PFFMZUfReIHVPkAbCEeetcHwt6L/view?usp=sharing)
+> 📁 **Full project Video Link ** (https://drive.google.com/file/d/1pVMe-PFFMZUfReIHVPkAbCEeetcHwt6L/view?usp=sharing)
 
 ---
 
