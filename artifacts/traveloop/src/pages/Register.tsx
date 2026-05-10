@@ -3,7 +3,7 @@ import { Link, useLocation } from "wouter";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { useRegister, RegisterInput } from "@workspace/api-client-react";
+import { useRegister, RegisterInput, getGetMeQueryKey } from "@workspace/api-client-react";
 import { Compass } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -39,10 +39,10 @@ export function Register() {
     },
   });
 
-  function onSubmit(data: RegisterInput) {
+  async function onSubmit(data: RegisterInput) {
     register.mutate({ data }, {
-      onSuccess: () => {
-        queryClient.invalidateQueries();
+      onSuccess: async () => {
+        await queryClient.refetchQueries({ queryKey: getGetMeQueryKey() });
         setLocation("/dashboard");
       },
       onError: (error: any) => {

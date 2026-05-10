@@ -3,7 +3,7 @@ import { Link, useLocation } from "wouter";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { useLogin, LoginInput } from "@workspace/api-client-react";
+import { useLogin, LoginInput, getGetMeQueryKey } from "@workspace/api-client-react";
 import { Compass } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -37,10 +37,10 @@ export function Login() {
     },
   });
 
-  function onSubmit(data: LoginInput) {
+  async function onSubmit(data: LoginInput) {
     login.mutate({ data }, {
-      onSuccess: () => {
-        queryClient.invalidateQueries();
+      onSuccess: async () => {
+        await queryClient.refetchQueries({ queryKey: getGetMeQueryKey() });
         setLocation("/dashboard");
       },
       onError: (error: any) => {
