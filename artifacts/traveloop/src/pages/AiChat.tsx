@@ -2,9 +2,9 @@ import { useState, useRef, useEffect } from "react";
 import { useAiChat, useListTrips } from "@workspace/api-client-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Compass, Send, Loader2, User, Sparkles } from "lucide-react";
+import ReactMarkdown from "react-markdown";
 
 type Message = { role: "user" | "assistant"; content: string };
 
@@ -128,7 +128,24 @@ export function AiChat() {
                 ? "bg-primary text-primary-foreground rounded-tr-sm"
                 : "bg-card border border-border rounded-tl-sm"
             }`}>
-              {msg.content}
+              {msg.role === "assistant" ? (
+                <ReactMarkdown
+                  components={{
+                    p: ({ children }) => <p className="mb-2 last:mb-0">{children}</p>,
+                    ul: ({ children }) => <ul className="list-disc pl-4 mb-2 space-y-0.5">{children}</ul>,
+                    ol: ({ children }) => <ol className="list-decimal pl-4 mb-2 space-y-0.5">{children}</ol>,
+                    li: ({ children }) => <li className="leading-snug">{children}</li>,
+                    h3: ({ children }) => <h3 className="font-semibold mt-3 mb-1 first:mt-0">{children}</h3>,
+                    h2: ({ children }) => <h2 className="font-bold mt-3 mb-1 first:mt-0">{children}</h2>,
+                    strong: ({ children }) => <strong className="font-semibold">{children}</strong>,
+                    code: ({ children }) => <code className="bg-muted px-1 py-0.5 rounded text-xs font-mono">{children}</code>,
+                  }}
+                >
+                  {msg.content}
+                </ReactMarkdown>
+              ) : (
+                msg.content
+              )}
             </div>
           </div>
         ))}
