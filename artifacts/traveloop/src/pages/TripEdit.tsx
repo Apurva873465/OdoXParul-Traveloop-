@@ -102,7 +102,7 @@ export function TripEdit() {
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <Label htmlFor="budget">Budget (USD)</Label>
+                <Label htmlFor="budget">Budget (INR)</Label>
                 <Input id="budget" type="number" value={form.totalBudget} onChange={e => setForm(f => ({ ...f, totalBudget: e.target.value }))} className="mt-1" />
               </div>
               <div>

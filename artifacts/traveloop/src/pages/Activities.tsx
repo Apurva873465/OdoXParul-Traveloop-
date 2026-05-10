@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Search, Clock, DollarSign, MapPin, Tag } from "lucide-react";
+import { Search, Clock, IndianRupee, MapPin, Tag } from "lucide-react";
 
 const ACTIVITY_TYPES = ["sightseeing", "culture", "food", "nature", "adventure", "shopping", "wellness"];
 
@@ -58,7 +58,7 @@ export function Activities() {
           </SelectContent>
         </Select>
         <div className="relative w-40">
-          <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <IndianRupee className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
             placeholder="Max cost"
             type="number"
@@ -103,8 +103,8 @@ export function Activities() {
                 <div className="flex items-center gap-3 mt-3 text-sm">
                   {activity.cost != null && (
                     <span className="flex items-center gap-1 font-medium text-primary">
-                      <DollarSign className="h-3.5 w-3.5" />
-                      {activity.cost === 0 ? "Free" : `$${activity.cost}`}
+                      <IndianRupee className="h-3.5 w-3.5" />
+                      {activity.cost === 0 ? "Free" : `₹${activity.cost}`}
                     </span>
                   )}
                   {activity.duration != null && (

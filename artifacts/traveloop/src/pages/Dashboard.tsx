@@ -104,7 +104,7 @@ export function Dashboard() {
                       </span>
                       {trip.totalBudget && (
                         <span className="text-sm font-medium text-muted-foreground">
-                          ${trip.totalBudget.toLocaleString()}
+                          ₹{trip.totalBudget.toLocaleString()}
                         </span>
                       )}
                     </div>

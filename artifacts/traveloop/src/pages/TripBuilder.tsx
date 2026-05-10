@@ -229,7 +229,7 @@ export function TripBuilder() {
                               className="w-full flex items-center justify-between text-left text-sm px-3 py-2 rounded-md hover:bg-muted/50 transition-colors disabled:opacity-50"
                             >
                               <span>{activity.name}</span>
-                              <span className="text-muted-foreground text-xs">{activity.cost ? `$${activity.cost}` : "Free"}</span>
+                              <span className="text-muted-foreground text-xs">{activity.cost ? `₹${activity.cost}` : "Free"}</span>
                             </button>
                           );
                         })}

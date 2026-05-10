@@ -122,7 +122,7 @@ export function TripNew() {
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <Label htmlFor="budget">Budget (USD)</Label>
+                <Label htmlFor="budget">Budget (INR)</Label>
                 <Input
                   id="budget"
                   type="number"

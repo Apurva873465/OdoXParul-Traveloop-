@@ -5,7 +5,7 @@ import { useLocation } from "wouter";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Calendar, MapPin, DollarSign, Copy, Globe, Share2 } from "lucide-react";
+import { Calendar, MapPin, IndianRupee, Copy, Globe, Share2 } from "lucide-react";
 import { format } from "date-fns";
 
 export function PublicTrip() {
@@ -75,8 +75,8 @@ export function PublicTrip() {
           </span>
           {(trip as any).totalBudget && (
             <span className="flex items-center gap-1.5">
-              <DollarSign className="h-4 w-4" />
-              ${Number((trip as any).totalBudget).toLocaleString()} budget
+              <IndianRupee className="h-4 w-4" />
+              ₹{Number((trip as any).totalBudget).toLocaleString()} budget
             </span>
           )}
         </div>

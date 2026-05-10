@@ -5,7 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Search, MapPin, DollarSign, TrendingUp, ArrowRight } from "lucide-react";
+import { Search, MapPin, IndianRupee, TrendingUp, ArrowRight } from "lucide-react";
 
 export function Cities() {
   const [search, setSearch] = useState("");
@@ -66,7 +66,7 @@ export function Cities() {
                   <div className="flex items-center gap-3 text-xs text-muted-foreground">
                     {city.costIndex != null && (
                       <span className="flex items-center gap-1">
-                        <DollarSign className="h-3.5 w-3.5" />
+                        <IndianRupee className="h-3.5 w-3.5" />
                         Cost: {city.costIndex < 40 ? "Budget" : city.costIndex < 70 ? "Mid-range" : "Expensive"}
                       </span>
                     )}

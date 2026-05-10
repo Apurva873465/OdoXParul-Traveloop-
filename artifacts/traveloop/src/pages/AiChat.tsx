@@ -10,7 +10,7 @@ type Message = { role: "user" | "assistant"; content: string };
 
 const SUGGESTIONS = [
   "What are the best street food spots in Bangkok?",
-  "Plan a 3-day itinerary for Rome under $200",
+  "Plan a 3-day itinerary for Jaipur under ₹15,000",
   "What's the best time to visit Bali?",
   "How do I get from Tokyo to Kyoto cheaply?",
   "What should I pack for a tropical vacation?",

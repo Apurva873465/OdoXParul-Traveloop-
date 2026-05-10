@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Sparkles, MapPin, DollarSign, Calendar, Package, Route, Plus, Loader2 } from "lucide-react";
+import { Sparkles, MapPin, IndianRupee, Calendar, Package, Route, Plus, Loader2 } from "lucide-react";
 
 const INTERESTS = ["history", "food", "nature", "art", "adventure", "nightlife", "shopping", "wellness", "architecture", "beaches", "hiking", "photography"];
 const TRAVEL_STYLES = ["budget", "balanced", "comfort", "luxury"];
@@ -21,11 +21,11 @@ export function AiGenerator() {
   const [form, setForm] = useState({
     destination: "",
     durationDays: 7,
-    budget: 2000,
+    budget: 50000,
     interests: [] as string[],
     travelStyle: "balanced",
     groupType: "solo",
-    currency: "USD",
+    currency: "INR",
   });
 
   const [result, setResult] = useState<any>(null);
@@ -113,7 +113,7 @@ export function AiGenerator() {
                   />
                 </div>
                 <div>
-                  <Label>Budget (USD) *</Label>
+                  <Label>Budget (INR) *</Label>
                   <Input
                     type="number"
                     min={100}
@@ -211,8 +211,8 @@ export function AiGenerator() {
                   <p className="text-muted-foreground mt-2 leading-relaxed">{result.summary}</p>
                   <div className="flex items-center gap-4 mt-4 text-sm">
                     <span className="flex items-center gap-1.5 text-muted-foreground">
-                      <DollarSign className="h-4 w-4 text-primary" />
-                      Est. ${Number(result.estimatedBudget).toLocaleString()}
+                      <IndianRupee className="h-4 w-4 text-primary" />
+                      Est. ₹{Number(result.estimatedBudget).toLocaleString()}
                     </span>
                     <span className="flex items-center gap-1.5 text-muted-foreground">
                       <Calendar className="h-4 w-4 text-primary" />
@@ -263,7 +263,7 @@ export function AiGenerator() {
                               </li>
                             ))}
                           </ul>
-                          {day.estimatedCost && <p className="text-xs text-muted-foreground mt-1">~${day.estimatedCost}/day</p>}
+                          {day.estimatedCost && <p className="text-xs text-muted-foreground mt-1">~₹{day.estimatedCost}/day</p>}
                         </div>
                       </div>
                     ))}

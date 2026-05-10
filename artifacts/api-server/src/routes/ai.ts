@@ -33,7 +33,7 @@ router.post("/ai/generate-trip", async (req, res): Promise<void> => {
   }
 
   const { destination, durationDays, budget, interests, travelStyle, groupType, currency } = parsed.data;
-  const curr = currency ?? "USD";
+  const curr = currency ?? "INR";
 
   const prompt = `You are a travel planning expert. Generate a complete travel itinerary for:
 - Destination: ${destination}

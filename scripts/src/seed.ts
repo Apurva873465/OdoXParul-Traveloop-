@@ -2,133 +2,127 @@ import bcrypt from "bcryptjs";
 import { db, pool, usersTable, citiesTable, activitiesTable } from "@workspace/db";
 
 const cities = [
-  { name: "Paris", country: "France", region: "Europe", costIndex: "85.00", popularity: 95, description: "The City of Light, known for the Eiffel Tower, world-class cuisine, and art." },
-  { name: "Tokyo", country: "Japan", region: "Asia", costIndex: "75.00", popularity: 92, description: "A dazzling metropolis blending ultramodern technology with ancient tradition." },
-  { name: "New York", country: "USA", region: "North America", costIndex: "95.00", popularity: 90, description: "The city that never sleeps — iconic skyline, Broadway, and endless energy." },
-  { name: "Rome", country: "Italy", region: "Europe", costIndex: "70.00", popularity: 88, description: "The Eternal City, home to the Colosseum, Vatican, and timeless cuisine." },
-  { name: "Barcelona", country: "Spain", region: "Europe", costIndex: "65.00", popularity: 85, description: "Gaudí's masterpieces, vibrant nightlife, and stunning Mediterranean beaches." },
-  { name: "Bangkok", country: "Thailand", region: "Asia", costIndex: "35.00", popularity: 83, description: "A sensory overload of temples, street food, and non-stop excitement." },
-  { name: "Amsterdam", country: "Netherlands", region: "Europe", costIndex: "80.00", popularity: 80, description: "A charming canal city with world-class museums and a laid-back vibe." },
-  { name: "Dubai", country: "UAE", region: "Middle East", costIndex: "90.00", popularity: 82, description: "Futuristic skylines, luxury shopping, and desert adventures all in one." },
-  { name: "Sydney", country: "Australia", region: "Oceania", costIndex: "85.00", popularity: 78, description: "Iconic Opera House, stunning harbour, and beautiful beaches." },
-  { name: "Istanbul", country: "Turkey", region: "Europe/Asia", costIndex: "45.00", popularity: 77, description: "Where East meets West — minarets, bazaars, and the Bosphorus." },
-  { name: "Lisbon", country: "Portugal", region: "Europe", costIndex: "55.00", popularity: 75, description: "Hilly coastal city with trams, fado music, and pastel de nata." },
-  { name: "Cape Town", country: "South Africa", region: "Africa", costIndex: "40.00", popularity: 72, description: "Table Mountain, vineyards, and one of the world's most scenic coastlines." },
-  { name: "Mexico City", country: "Mexico", region: "North America", costIndex: "38.00", popularity: 70, description: "A vast capital rich in Aztec history, street tacos, and vivid culture." },
-  { name: "Prague", country: "Czech Republic", region: "Europe", costIndex: "48.00", popularity: 74, description: "A fairytale city of cobblestones, Gothic spires, and great beer." },
-  { name: "Singapore", country: "Singapore", region: "Asia", costIndex: "88.00", popularity: 76, description: "A futuristic city-state with Gardens by the Bay and incredible food courts." },
+  { name: "Mumbai", country: "India", region: "Maharashtra", costIndex: "62.00", popularity: 95, description: "India's financial capital — a city of Bollywood dreams, colonial architecture, and vibrant street food." },
+  { name: "Delhi", country: "India", region: "Delhi", costIndex: "45.00", popularity: 92, description: "The capital city blending Mughal grandeur with a modern pulse; home to Red Fort and Qutub Minar." },
+  { name: "Jaipur", country: "India", region: "Rajasthan", costIndex: "35.00", popularity: 88, description: "The Pink City, famous for its majestic forts, vibrant bazaars, and royal palaces." },
+  { name: "Goa", country: "India", region: "Goa", costIndex: "50.00", popularity: 90, description: "India's beach paradise — sun-soaked shores, Portuguese heritage, spicy seafood, and nightlife." },
+  { name: "Varanasi", country: "India", region: "Uttar Pradesh", costIndex: "28.00", popularity: 82, description: "One of the world's oldest living cities — sacred ghats, temple bells, and the holy Ganges." },
+  { name: "Kochi", country: "India", region: "Kerala", costIndex: "38.00", popularity: 78, description: "A port city weaving together Chinese fishing nets, Dutch palaces, and spice-laden backwaters." },
+  { name: "Agra", country: "India", region: "Uttar Pradesh", costIndex: "30.00", popularity: 91, description: "Home of the Taj Mahal — a UNESCO marvel and one of the greatest monuments of love ever built." },
+  { name: "Darjeeling", country: "India", region: "West Bengal", costIndex: "32.00", popularity: 75, description: "Queen of Hill Stations — misty tea gardens, Himalayan views, and the iconic toy train." },
+  { name: "Udaipur", country: "India", region: "Rajasthan", costIndex: "40.00", popularity: 83, description: "The City of Lakes — romantic palaces, shimmering lakes, and a fairy-tale old town." },
+  { name: "Chennai", country: "India", region: "Tamil Nadu", costIndex: "42.00", popularity: 72, description: "Gateway to South India — Dravidian temples, Marina Beach, classical music, and filter coffee." },
+  { name: "Kolkata", country: "India", region: "West Bengal", costIndex: "33.00", popularity: 74, description: "The cultural capital of India — Victoria Memorial, trams, Durga Puja, and literary legacy." },
+  { name: "Rishikesh", country: "India", region: "Uttarakhand", costIndex: "25.00", popularity: 80, description: "Yoga capital of the world — Ganga aarti, bungee jumping, and Himalayan serenity." },
+  { name: "Amritsar", country: "India", region: "Punjab", costIndex: "28.00", popularity: 85, description: "The spiritual heart of Sikhism, home to the breathtaking Golden Temple and robust Punjabi cuisine." },
+  { name: "Mysuru", country: "India", region: "Karnataka", costIndex: "30.00", popularity: 76, description: "City of Palaces — the majestic Mysore Palace, Dasara festival, and fragrant sandalwood markets." },
+  { name: "Leh", country: "India", region: "Ladakh", costIndex: "38.00", popularity: 77, description: "A high-altitude desert wonderland of monasteries, frozen lakes, and dramatic mountain passes." },
 ];
 
 const activitiesByCityName: Record<string, Array<{ name: string; type: string; cost: string; duration: string; description: string }>> = {
-  "Paris": [
-    { name: "Eiffel Tower Visit", type: "sightseeing", cost: "26.00", duration: "2.5", description: "Ascend the iconic iron lattice tower for panoramic city views." },
-    { name: "Louvre Museum", type: "culture", cost: "17.00", duration: "4.0", description: "Home to the Mona Lisa and thousands of priceless works of art." },
-    { name: "Seine River Cruise", type: "leisure", cost: "15.00", duration: "1.5", description: "Float past Notre-Dame and the Eiffel Tower on a scenic boat tour." },
+  "Mumbai": [
+    { name: "Gateway of India", type: "sightseeing", cost: "0.00", duration: "1.5", description: "Iconic colonial arch overlooking the Arabian Sea, the symbol of Mumbai." },
+    { name: "Dharavi Slum Walk", type: "culture", cost: "600.00", duration: "3.0", description: "Eye-opening guided tour through one of Asia's largest informal settlements." },
+    { name: "Marine Drive Sunset Walk", type: "leisure", cost: "0.00", duration: "2.0", description: "Stroll the Queen's Necklace promenade as the city lights up at dusk." },
   ],
-  "Tokyo": [
-    { name: "Shibuya Crossing", type: "sightseeing", cost: "0.00", duration: "1.0", description: "Experience the world's busiest pedestrian scramble crossing." },
-    { name: "Tsukiji Outer Market", type: "food", cost: "20.00", duration: "2.0", description: "Sample fresh sushi and Japanese street food at this legendary market." },
-    { name: "Senso-ji Temple", type: "culture", cost: "0.00", duration: "1.5", description: "Tokyo's oldest and most iconic Buddhist temple in Asakusa." },
+  "Delhi": [
+    { name: "Red Fort", type: "culture", cost: "35.00", duration: "2.5", description: "Magnificent Mughal fortress that served as the main residence of the Mughal emperors." },
+    { name: "Qutub Minar", type: "sightseeing", cost: "40.00", duration: "1.5", description: "A UNESCO World Heritage Site — India's tallest brick minaret at 73 metres." },
+    { name: "Chandni Chowk Street Food Tour", type: "food", cost: "500.00", duration: "3.0", description: "Sample chaat, parathas, and jalebis through Old Delhi's legendary food alley." },
   ],
-  "New York": [
-    { name: "Central Park Walk", type: "leisure", cost: "0.00", duration: "2.0", description: "Stroll through 843 acres of green space in the heart of Manhattan." },
-    { name: "Statue of Liberty", type: "sightseeing", cost: "24.00", duration: "4.0", description: "Visit America's most iconic landmark on Liberty Island." },
-    { name: "Broadway Show", type: "entertainment", cost: "120.00", duration: "2.5", description: "Catch a world-class musical or play in the Theater District." },
+  "Jaipur": [
+    { name: "Amber Fort", type: "culture", cost: "500.00", duration: "3.0", description: "A magnificent hilltop fort with intricate mirror work, courtyards, and elephant rides." },
+    { name: "Hawa Mahal", type: "sightseeing", cost: "50.00", duration: "1.0", description: "The Palace of Winds — a honeycomb facade with 953 small windows for royal ladies to observe the street." },
+    { name: "Johri Bazaar Shopping", type: "shopping", cost: "0.00", duration: "2.0", description: "Browse traditional Rajasthani gems, lac bangles, and textiles in the old bazaar." },
   ],
-  "Rome": [
-    { name: "Colosseum Tour", type: "culture", cost: "18.00", duration: "3.0", description: "Explore the ancient amphitheatre where gladiators once battled." },
-    { name: "Vatican Museums", type: "culture", cost: "20.00", duration: "4.0", description: "See the Sistine Chapel and centuries of papal art collections." },
-    { name: "Trastevere Food Tour", type: "food", cost: "45.00", duration: "3.0", description: "Sample Roman cuisine through the charming cobblestone neighbourhood." },
+  "Goa": [
+    { name: "Baga Beach", type: "leisure", cost: "0.00", duration: "4.0", description: "Goa's most popular beach with water sports, shacks, and a laid-back vibe." },
+    { name: "Old Goa Churches", type: "culture", cost: "0.00", duration: "2.5", description: "Visit the Basilica of Bom Jesus and Se Cathedral — UNESCO World Heritage Sites." },
+    { name: "Spice Plantation Tour", type: "nature", cost: "600.00", duration: "3.0", description: "Walk through lush spice gardens and enjoy a traditional Goan lunch in the jungle." },
   ],
-  "Barcelona": [
-    { name: "Sagrada Família", type: "culture", cost: "26.00", duration: "2.0", description: "Gaudí's extraordinary unfinished basilica, a UNESCO World Heritage Site." },
-    { name: "Park Güell", type: "sightseeing", cost: "10.00", duration: "1.5", description: "Colourful mosaic terraces and gardens with sweeping city views." },
-    { name: "La Boqueria Market", type: "food", cost: "15.00", duration: "1.5", description: "A vibrant covered market packed with fresh produce and tapas." },
+  "Varanasi": [
+    { name: "Dashashwamedh Ghat Aarti", type: "culture", cost: "0.00", duration: "2.0", description: "The nightly fire ritual on the Ganges — a mesmerising spectacle of lamps, chanting, and incense." },
+    { name: "Sunrise Boat Ride on Ganges", type: "leisure", cost: "350.00", duration: "2.0", description: "Row past ancient ghats at dawn as devotees bathe and priests perform rituals." },
+    { name: "Sarnath Buddhist Circuit", type: "culture", cost: "40.00", duration: "3.0", description: "Explore where Buddha gave his first sermon, with a museum and ancient ruins." },
   ],
-  "Bangkok": [
-    { name: "Grand Palace", type: "culture", cost: "15.00", duration: "3.0", description: "The glittering royal complex at the heart of Thai culture and history." },
-    { name: "Street Food Night Tour", type: "food", cost: "30.00", duration: "3.0", description: "Taste pad thai, mango sticky rice, and more on a guided evening walk." },
-    { name: "Chao Phraya River Boat", type: "leisure", cost: "5.00", duration: "1.5", description: "Cruise past temples and markets on Bangkok's main waterway." },
+  "Kochi": [
+    { name: "Chinese Fishing Nets", type: "sightseeing", cost: "0.00", duration: "1.5", description: "Watch the iconic cantilever fishing nets at Fort Kochi — a 600-year-old Chinese introduction." },
+    { name: "Kerala Backwater Cruise", type: "leisure", cost: "800.00", duration: "4.0", description: "Glide through palm-fringed canals in a traditional kettuvallam houseboat." },
+    { name: "Kathakali Performance", type: "culture", cost: "350.00", duration: "2.0", description: "Witness Kerala's classical dance-drama with elaborate costumes and storytelling." },
   ],
-  "Amsterdam": [
-    { name: "Anne Frank House", type: "culture", cost: "16.00", duration: "2.0", description: "The hiding place of Anne Frank, now a deeply moving museum." },
-    { name: "Canal Bike Tour", type: "leisure", cost: "25.00", duration: "2.5", description: "Pedal through Amsterdam's UNESCO-listed canal network." },
-    { name: "Rijksmuseum", type: "culture", cost: "22.50", duration: "3.0", description: "Dutch masterpieces including Rembrandt and Vermeer." },
+  "Agra": [
+    { name: "Taj Mahal at Sunrise", type: "sightseeing", cost: "1100.00", duration: "3.0", description: "Watch the ivory marble mausoleum glow gold at dawn — a UNESCO World Heritage Site." },
+    { name: "Agra Fort", type: "culture", cost: "550.00", duration: "2.5", description: "Massive Mughal fortification with palaces, halls, and a view of the Taj Mahal." },
+    { name: "Mehtab Bagh Sunset View", type: "leisure", cost: "25.00", duration: "1.5", description: "Mughal garden across the Yamuna offering the most photogenic view of the Taj." },
   ],
-  "Dubai": [
-    { name: "Burj Khalifa Observation Deck", type: "sightseeing", cost: "35.00", duration: "2.0", description: "Views from the world's tallest building, 555 m above the city." },
-    { name: "Desert Safari", type: "adventure", cost: "60.00", duration: "6.0", description: "Dune bashing, camel rides, and a traditional Bedouin camp dinner." },
-    { name: "Dubai Mall & Fountain Show", type: "entertainment", cost: "0.00", duration: "2.0", description: "Shop the world's largest mall and watch the spectacular fountain display." },
+  "Darjeeling": [
+    { name: "Tiger Hill Sunrise", type: "nature", cost: "100.00", duration: "3.0", description: "Watch the first rays of sun illuminate Kanchenjunga from the highest point near Darjeeling." },
+    { name: "Darjeeling Himalayan Railway", type: "leisure", cost: "1430.00", duration: "4.0", description: "Ride the UNESCO-listed narrow-gauge toy train through lush tea estates and misty valleys." },
+    { name: "Tea Estate Tour", type: "culture", cost: "400.00", duration: "2.5", description: "Walk through Happy Valley Tea Estate and learn how first-flush Darjeeling tea is made." },
   ],
-  "Sydney": [
-    { name: "Sydney Opera House Tour", type: "culture", cost: "42.00", duration: "1.5", description: "Go behind the scenes of the world's most famous performing arts venue." },
-    { name: "Bondi Beach", type: "leisure", cost: "0.00", duration: "3.0", description: "Surf, swim, or sunbathe at Australia's most iconic beach." },
-    { name: "Harbour Bridge Climb", type: "adventure", cost: "174.00", duration: "3.5", description: "Climb to the summit of the iconic steel arch bridge for epic harbour views." },
+  "Udaipur": [
+    { name: "City Palace", type: "culture", cost: "300.00", duration: "3.0", description: "Rajasthan's largest palace complex overlooking Lake Pichola with stunning lake views." },
+    { name: "Lake Pichola Boat Ride", type: "leisure", cost: "400.00", duration: "1.5", description: "Cruise across Udaipur's most romantic lake to the floating Lake Palace hotel." },
+    { name: "Jagdish Temple", type: "culture", cost: "0.00", duration: "1.0", description: "A 17th-century Indo-Aryan temple dedicated to Lord Vishnu, with intricate stone carvings." },
   ],
-  "Istanbul": [
-    { name: "Hagia Sophia", type: "culture", cost: "0.00", duration: "2.0", description: "A 1,500-year-old architectural marvel, now a working mosque." },
-    { name: "Grand Bazaar", type: "shopping", cost: "0.00", duration: "2.0", description: "One of the world's oldest and largest covered markets with 4,000+ shops." },
-    { name: "Bosphorus Cruise", type: "leisure", cost: "12.00", duration: "2.0", description: "Sail between Europe and Asia along Istanbul's legendary strait." },
+  "Chennai": [
+    { name: "Marina Beach Walk", type: "leisure", cost: "0.00", duration: "2.0", description: "Stroll the world's second-longest urban beach at sunrise with fresh sundal and kites." },
+    { name: "Kapaleeshwarar Temple", type: "culture", cost: "0.00", duration: "1.5", description: "A 7th-century Dravidian temple with a towering gopuram in the heart of Mylapore." },
+    { name: "Government Museum", type: "culture", cost: "15.00", duration: "2.5", description: "One of India's oldest museums with Chola bronzes, archaeological finds, and natural history." },
   ],
-  "Lisbon": [
-    { name: "Belém Tower", type: "sightseeing", cost: "6.00", duration: "1.5", description: "A 16th-century UNESCO fortress at the mouth of the Tagus River." },
-    { name: "Tram 28 Ride", type: "leisure", cost: "3.00", duration: "1.0", description: "Rattle through Lisbon's hilly neighbourhoods on a vintage yellow tram." },
-    { name: "Fado Show & Dinner", type: "culture", cost: "35.00", duration: "2.5", description: "Experience Portugal's soulful national music in an authentic Alfama tavern." },
+  "Kolkata": [
+    { name: "Victoria Memorial", type: "sightseeing", cost: "30.00", duration: "2.5", description: "Majestic white marble monument built in memory of Queen Victoria, now a world-class museum." },
+    { name: "Howrah Bridge Walk", type: "sightseeing", cost: "0.00", duration: "1.0", description: "Walk across India's busiest cantilever bridge spanning the Hooghly River." },
+    { name: "Park Street Food Trail", type: "food", cost: "400.00", duration: "2.5", description: "Sample kathi rolls, mishti doi, and biryani along Kolkata's most iconic food street." },
   ],
-  "Cape Town": [
-    { name: "Table Mountain Cable Car", type: "sightseeing", cost: "28.00", duration: "3.0", description: "Ride to the top of Cape Town's iconic flat-topped mountain." },
-    { name: "Cape of Good Hope", type: "adventure", cost: "15.00", duration: "5.0", description: "Stand at the southwestern tip of Africa with dramatic ocean cliffs." },
-    { name: "Robben Island", type: "culture", cost: "20.00", duration: "4.0", description: "Tour the island prison where Nelson Mandela was held for 18 years." },
+  "Rishikesh": [
+    { name: "White Water Rafting", type: "adventure", cost: "600.00", duration: "4.0", description: "Tackle Grade III–IV rapids on the Ganges through a stunning Himalayan gorge." },
+    { name: "Laxman Jhula Bridge", type: "sightseeing", cost: "0.00", duration: "1.5", description: "Cross the iconic suspension bridge over the Ganges and explore the temple-dotted banks." },
+    { name: "Yoga & Meditation Class", type: "wellness", cost: "500.00", duration: "2.0", description: "Join a session at one of Rishikesh's world-renowned yoga ashrams on the Ganges bank." },
   ],
-  "Mexico City": [
-    { name: "Teotihuacán Pyramids", type: "culture", cost: "5.00", duration: "5.0", description: "Climb the Pyramid of the Sun at one of the Americas' great ancient cities." },
-    { name: "Frida Kahlo Museum", type: "culture", cost: "13.00", duration: "2.0", description: "The Blue House where Frida Kahlo lived, now a vibrant art museum." },
-    { name: "Mercado de la Merced Food Tour", type: "food", cost: "20.00", duration: "2.5", description: "Sample tlayudas, tamales, and aguas frescas at CDMX's largest market." },
+  "Amritsar": [
+    { name: "Golden Temple", type: "culture", cost: "0.00", duration: "3.0", description: "The Harmandir Sahib — Sikhism's holiest shrine, shimmering in gold above the sacred Amrit Sarovar." },
+    { name: "Wagah Border Ceremony", type: "culture", cost: "0.00", duration: "3.0", description: "The theatrical flag-lowering ceremony at the India-Pakistan border — unmissable patriotic spectacle." },
+    { name: "Amritsari Kulcha Breakfast", type: "food", cost: "150.00", duration: "1.5", description: "Enjoy the iconic stuffed bread with chana masala at a legendary roadside dhaba." },
   ],
-  "Prague": [
-    { name: "Prague Castle", type: "culture", cost: "14.00", duration: "3.0", description: "The world's largest ancient castle complex, dominating the city skyline." },
-    { name: "Old Town Square & Astronomical Clock", type: "sightseeing", cost: "0.00", duration: "1.5", description: "Watch the medieval clock chime and explore Gothic church towers." },
-    { name: "Czech Beer Tasting", type: "food", cost: "18.00", duration: "2.0", description: "Sample Pilsner Urquell and local craft beers in a traditional pub." },
+  "Mysuru": [
+    { name: "Mysore Palace", type: "culture", cost: "200.00", duration: "2.5", description: "One of India's most visited sites — a magnificent Indo-Saracenic palace lit by 97,000 bulbs on Sundays." },
+    { name: "Chamundi Hills", type: "sightseeing", cost: "0.00", duration: "2.0", description: "Climb or drive to the hilltop Chamundeshwari Temple overlooking the entire city." },
+    { name: "Mysore Silk & Sandalwood Market", type: "shopping", cost: "0.00", duration: "1.5", description: "Pick up world-famous Mysore silk sarees and pure sandalwood products at the government emporium." },
   ],
-  "Singapore": [
-    { name: "Gardens by the Bay", type: "sightseeing", cost: "14.00", duration: "3.0", description: "Walk among the futuristic Supertrees in this stunning garden complex." },
-    { name: "Hawker Centre Food Crawl", type: "food", cost: "12.00", duration: "2.0", description: "Try chicken rice, laksa, and char kway teow at a local food court." },
-    { name: "Marina Bay Sands SkyPark", type: "leisure", cost: "26.00", duration: "1.5", description: "Swim in the world's highest infinity pool atop the iconic hotel." },
+  "Leh": [
+    { name: "Pangong Lake", type: "nature", cost: "400.00", duration: "8.0", description: "A surreal high-altitude lake at 4,350 m that changes colour from blue to green to red — pure magic." },
+    { name: "Thiksey Monastery", type: "culture", cost: "50.00", duration: "2.0", description: "Dramatic hilltop monastery with a 15-metre Maitreya Buddha statue and sweeping valley views." },
+    { name: "Khardung La Pass", type: "adventure", cost: "0.00", duration: "5.0", description: "Drive or bike to one of the world's highest motorable passes at 5,359 metres." },
   ],
 };
 
 async function seed() {
   console.log("Seeding database...");
 
-  // Seed demo user
   const passwordHash = await bcrypt.hash("demo123", 10);
   await db.insert(usersTable)
     .values({ email: "demo@traveloop.com", passwordHash, name: "Demo User", isAdmin: true })
     .onConflictDoNothing();
   console.log("Created demo user: demo@traveloop.com / demo123");
 
-  // Seed cities
-  const insertedCities = await db.insert(citiesTable)
-    .values(cities)
-    .onConflictDoNothing()
-    .returning();
-  console.log(`Seeded ${insertedCities.length} cities`);
+  // Clear existing cities and activities
+  await db.delete(activitiesTable);
+  await db.delete(citiesTable);
+  console.log("Cleared existing cities and activities");
 
-  // Fetch all cities to get their IDs (handles already-seeded case)
-  const allCities = await db.select().from(citiesTable);
-  const cityIdByName = Object.fromEntries(allCities.map(c => [c.name, c.id]));
+  const insertedCities = await db.insert(citiesTable).values(cities).returning();
+  console.log(`Seeded ${insertedCities.length} Indian cities`);
 
-  // Seed activities
+  const cityIdByName = Object.fromEntries(insertedCities.map(c => [c.name, c.id]));
+
   const activityRows = Object.entries(activitiesByCityName).flatMap(([cityName, acts]) => {
     const cityId = cityIdByName[cityName];
     if (!cityId) return [];
     return acts.map(a => ({ ...a, cityId }));
   });
 
-  const insertedActivities = await db.insert(activitiesTable)
-    .values(activityRows)
-    .onConflictDoNothing()
-    .returning();
+  const insertedActivities = await db.insert(activitiesTable).values(activityRows).returning();
   console.log(`Seeded ${insertedActivities.length} activities`);
 
   console.log("Done.");

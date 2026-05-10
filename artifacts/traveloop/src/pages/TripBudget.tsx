@@ -9,7 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { ArrowLeft, DollarSign, TrendingUp, TrendingDown, Save } from "lucide-react";
+import { ArrowLeft, IndianRupee, TrendingUp, TrendingDown, Save } from "lucide-react";
 import {
   PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend,
   BarChart, Bar, XAxis, YAxis, CartesianGrid,
@@ -94,13 +94,13 @@ export function TripBudget() {
         <Card>
           <CardContent className="pt-5 pb-5">
             <p className="text-sm text-muted-foreground">Total Budget</p>
-            <p className="text-3xl font-bold mt-1">${Number(totalBudget).toLocaleString()}</p>
+            <p className="text-3xl font-bold mt-1">₹{Number(totalBudget).toLocaleString()}</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="pt-5 pb-5">
             <p className="text-sm text-muted-foreground">Estimated Spend</p>
-            <p className="text-3xl font-bold mt-1">${Number(estimatedTotal).toLocaleString()}</p>
+            <p className="text-3xl font-bold mt-1">₹{Number(estimatedTotal).toLocaleString()}</p>
           </CardContent>
         </Card>
         <Card className={isOver ? "border-destructive/50 bg-destructive/5" : "border-green-500/30 bg-green-500/5"}>
@@ -109,11 +109,11 @@ export function TripBudget() {
             <div className="flex items-center gap-2 mt-1">
               {isOver ? <TrendingDown className="h-6 w-6 text-destructive" /> : <TrendingUp className="h-6 w-6 text-green-600" />}
               <p className={`text-3xl font-bold ${isOver ? "text-destructive" : "text-green-600"}`}>
-                {isOver ? "-" : ""}${Math.abs(remaining).toLocaleString()}
+                {isOver ? "-" : ""}₹{Math.abs(remaining).toLocaleString()}
               </p>
             </div>
             {budget?.averageCostPerDay && (
-              <p className="text-xs text-muted-foreground mt-1">${Number(budget.averageCostPerDay).toFixed(0)}/day avg</p>
+              <p className="text-xs text-muted-foreground mt-1">₹{Number(budget.averageCostPerDay).toFixed(0)}/day avg</p>
             )}
           </CardContent>
         </Card>
@@ -138,10 +138,10 @@ export function TripBudget() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Input form */}
         <Card>
-          <CardHeader><CardTitle className="flex items-center gap-2"><DollarSign className="h-5 w-5 text-primary" />Set Costs</CardTitle></CardHeader>
+          <CardHeader><CardTitle className="flex items-center gap-2"><IndianRupee className="h-5 w-5 text-primary" />Set Costs</CardTitle></CardHeader>
           <CardContent className="space-y-4">
             <div>
-              <Label>Total Budget (USD)</Label>
+              <Label>Total Budget (INR)</Label>
               <Input type="number" placeholder="0" value={form.totalBudget} onChange={e => setForm(f => ({ ...f, totalBudget: e.target.value }))} className="mt-1" />
             </div>
             <div className="border-t pt-4 space-y-3">
@@ -177,7 +177,7 @@ export function TripBudget() {
                     <Pie data={pieData} cx="50%" cy="50%" innerRadius={50} outerRadius={80} paddingAngle={3} dataKey="value">
                       {pieData.map((_, i) => <Cell key={i} fill={COLORS[i % COLORS.length]} />)}
                     </Pie>
-                    <Tooltip formatter={(v: any) => `$${Number(v).toLocaleString()}`} />
+                    <Tooltip formatter={(v: any) => `₹${Number(v).toLocaleString()}`} />
                     <Legend />
                   </PieChart>
                 </ResponsiveContainer>
@@ -193,7 +193,7 @@ export function TripBudget() {
                   <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
                   <XAxis dataKey="category" tick={{ fontSize: 10 }} />
                   <YAxis tick={{ fontSize: 10 }} />
-                  <Tooltip formatter={(v: any) => `$${Number(v).toLocaleString()}`} />
+                  <Tooltip formatter={(v: any) => `₹${Number(v).toLocaleString()}`} />
                   <Bar dataKey="amount" name="Estimated" fill="hsl(15,70%,50%)" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>

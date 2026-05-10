@@ -14,7 +14,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
-  ArrowLeft, Calendar, MapPin, DollarSign, Package, FileText,
+  ArrowLeft, Calendar, MapPin, IndianRupee, Package, FileText,
   Edit, Share2, Trash2, Plus, Sparkles, Route, Copy, Globe
 } from "lucide-react";
 import { format } from "date-fns";
@@ -165,9 +165,9 @@ export function TripDetail() {
         </Card>
         <Card>
           <CardContent className="pt-4 pb-4 flex items-center gap-3">
-            <DollarSign className="h-8 w-8 text-primary p-1.5 bg-primary/10 rounded-lg shrink-0" />
+            <IndianRupee className="h-8 w-8 text-primary p-1.5 bg-primary/10 rounded-lg shrink-0" />
             <div>
-              <p className="text-2xl font-bold">{trip.totalBudget ? `$${Number(trip.totalBudget).toLocaleString()}` : "—"}</p>
+              <p className="text-2xl font-bold">{trip.totalBudget ? `₹${Number(trip.totalBudget).toLocaleString()}` : "—"}</p>
               <p className="text-xs text-muted-foreground">Budget</p>
             </div>
           </CardContent>
@@ -187,7 +187,7 @@ export function TripDetail() {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         {[
           { href: `/trips/${tripId}/builder`, icon: Plus, label: "Itinerary Builder" },
-          { href: `/trips/${tripId}/budget`, icon: DollarSign, label: "Budget" },
+          { href: `/trips/${tripId}/budget`, icon: IndianRupee, label: "Budget" },
           { href: `/trips/${tripId}/packing`, icon: Package, label: "Packing List" },
           { href: `/trips/${tripId}/notes`, icon: FileText, label: "Notes" },
         ].map(({ href, icon: Icon, label }) => (
