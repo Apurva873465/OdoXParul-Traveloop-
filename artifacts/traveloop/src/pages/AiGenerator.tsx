@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Sparkles, MapPin, IndianRupee, Calendar, Package, Route, Plus, Loader2 } from "lucide-react";
+import { Sparkles, MapPin, IndianRupee, Calendar, Package, Route, Loader2 } from "lucide-react";
 
 const INTERESTS = ["history", "food", "nature", "art", "adventure", "nightlife", "shopping", "wellness", "architecture", "beaches", "hiking", "photography"];
 const TRAVEL_STYLES = ["budget", "balanced", "comfort", "luxury"];
@@ -28,7 +28,8 @@ export function AiGenerator() {
     currency: "INR",
   });
 
-  const [result, setResult] = useState<any>(null);
+  const [status, setStatus] = useState<"idle" | "generating" | "saving">("idle");
+
   const generateTrip = useGenerateTrip();
   const createTrip = useCreateTrip();
 
@@ -42,38 +43,41 @@ export function AiGenerator() {
   };
 
   const handleGenerate = () => {
+    setStatus("generating");
     generateTrip.mutate(
       { data: form },
       {
-        onSuccess: (data: any) => setResult(data),
+        onSuccess: (result: any) => {
+          setStatus("saving");
+          const today = new Date();
+          const endDate = new Date(today);
+          endDate.setDate(today.getDate() + form.durationDays);
+
+          createTrip.mutate(
+            {
+              data: {
+                name: result.name,
+                startDate: today.toISOString().split("T")[0],
+                endDate: endDate.toISOString().split("T")[0],
+                description: result.summary,
+                totalBudget: result.estimatedBudget,
+              },
+            },
+            {
+              onSuccess: (trip: any) => {
+                queryClient.invalidateQueries({ queryKey: ["listTrips"] });
+                navigate(`/trips/${trip.id}/builder`);
+              },
+              onError: () => setStatus("idle"),
+            }
+          );
+        },
+        onError: () => setStatus("idle"),
       }
     );
   };
 
-  const handleSaveTrip = () => {
-    if (!result) return;
-    const today = new Date();
-    const endDate = new Date(today);
-    endDate.setDate(today.getDate() + form.durationDays);
-
-    createTrip.mutate(
-      {
-        data: {
-          name: result.name,
-          startDate: today.toISOString().split("T")[0],
-          endDate: endDate.toISOString().split("T")[0],
-          description: result.summary,
-          totalBudget: result.estimatedBudget,
-        },
-      },
-      {
-        onSuccess: (trip: any) => {
-          queryClient.invalidateQueries({ queryKey: ["listTrips"] });
-          navigate(`/trips/${trip.id}/builder`);
-        },
-      }
-    );
-  };
+  const isLoading = status === "generating" || status === "saving";
 
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
@@ -94,7 +98,7 @@ export function AiGenerator() {
               <div>
                 <Label>Where do you want to go? *</Label>
                 <Input
-                  placeholder="e.g. Tokyo and Kyoto, Japan"
+                  placeholder="e.g. Rajasthan, India"
                   value={form.destination}
                   onChange={e => setForm(f => ({ ...f, destination: e.target.value }))}
                   className="mt-1"
@@ -174,130 +178,64 @@ export function AiGenerator() {
             size="lg"
             className="w-full"
             onClick={handleGenerate}
-            disabled={generateTrip.isPending || !form.destination}
+            disabled={isLoading || !form.destination}
           >
-            {generateTrip.isPending ? (
+            {isLoading ? (
               <>
                 <Loader2 className="h-5 w-5 mr-2 animate-spin" />
-                Generating your itinerary...
+                {status === "generating" ? "Creating your itinerary..." : "Saving your trip..."}
               </>
             ) : (
               <>
                 <Sparkles className="h-5 w-5 mr-2" />
-                Generate Trip Plan
+                Generate &amp; Save Trip
               </>
             )}
           </Button>
         </div>
 
-        {/* Result */}
+        {/* Status panel */}
         <div>
-          {generateTrip.isPending && (
-            <Card className="border-primary/20 bg-primary/5">
-              <CardContent className="py-16 text-center">
-                <Loader2 className="h-12 w-12 mx-auto mb-4 animate-spin text-primary" />
+          {status === "generating" && (
+            <Card className="border-primary/20 bg-primary/5 h-full">
+              <CardContent className="py-16 text-center flex flex-col items-center justify-center h-full">
+                <Loader2 className="h-12 w-12 mb-4 animate-spin text-primary" />
                 <p className="font-semibold text-lg">Creating your perfect itinerary...</p>
                 <p className="text-muted-foreground text-sm mt-1">Our AI is researching destinations, activities, and costs.</p>
               </CardContent>
             </Card>
           )}
 
-          {result && !generateTrip.isPending && (
-            <div className="space-y-4">
-              {/* Trip overview */}
-              <Card className="border-primary/20 bg-gradient-to-br from-primary/5 to-transparent">
-                <CardContent className="pt-5">
-                  <h2 className="text-2xl font-serif font-bold">{result.name}</h2>
-                  <p className="text-muted-foreground mt-2 leading-relaxed">{result.summary}</p>
-                  <div className="flex items-center gap-4 mt-4 text-sm">
-                    <span className="flex items-center gap-1.5 text-muted-foreground">
-                      <IndianRupee className="h-4 w-4 text-primary" />
-                      Est. ₹{Number(result.estimatedBudget).toLocaleString()}
-                    </span>
-                    <span className="flex items-center gap-1.5 text-muted-foreground">
-                      <Calendar className="h-4 w-4 text-primary" />
-                      {form.durationDays} days
-                    </span>
-                    <span className="flex items-center gap-1.5 text-muted-foreground">
-                      <MapPin className="h-4 w-4 text-primary" />
-                      {result.cities?.length} cities
-                    </span>
-                  </div>
-                </CardContent>
-              </Card>
-
-              {/* Cities */}
-              {result.cities && (
-                <Card>
-                  <CardHeader className="pb-3"><CardTitle className="text-base flex items-center gap-2"><Route className="h-4 w-4 text-primary" />Route</CardTitle></CardHeader>
-                  <CardContent>
-                    <div className="flex flex-wrap gap-2">
-                      {result.cities.map((city: string, i: number) => (
-                        <div key={i} className="flex items-center gap-1.5">
-                          <Badge variant="secondary" className="text-sm">{city}</Badge>
-                          {i < result.cities.length - 1 && <span className="text-muted-foreground">→</span>}
-                        </div>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-              )}
-
-              {/* Day-by-day itinerary */}
-              {result.itinerary && (
-                <Card>
-                  <CardHeader className="pb-3"><CardTitle className="text-base flex items-center gap-2"><Calendar className="h-4 w-4 text-primary" />Day-by-Day Plan</CardTitle></CardHeader>
-                  <CardContent className="space-y-3 max-h-64 overflow-y-auto">
-                    {result.itinerary.map((day: any) => (
-                      <div key={day.day} className="flex gap-3">
-                        <div className="w-14 h-14 rounded-lg bg-primary/10 flex flex-col items-center justify-center shrink-0">
-                          <span className="text-xs text-primary font-medium">Day</span>
-                          <span className="text-xl font-bold text-primary">{day.day}</span>
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <p className="font-medium text-sm">{day.city}</p>
-                          <ul className="mt-1 space-y-0.5">
-                            {day.activities?.map((act: string, i: number) => (
-                              <li key={i} className="text-xs text-muted-foreground flex items-start gap-1">
-                                <span className="text-primary mt-0.5">•</span>{act}
-                              </li>
-                            ))}
-                          </ul>
-                          {day.estimatedCost && <p className="text-xs text-muted-foreground mt-1">~₹{day.estimatedCost}/day</p>}
-                        </div>
-                      </div>
-                    ))}
-                  </CardContent>
-                </Card>
-              )}
-
-              {/* Packing */}
-              {result.packingSuggestions && result.packingSuggestions.length > 0 && (
-                <Card>
-                  <CardHeader className="pb-3"><CardTitle className="text-base flex items-center gap-2"><Package className="h-4 w-4 text-primary" />Pack This</CardTitle></CardHeader>
-                  <CardContent>
-                    <div className="flex flex-wrap gap-1.5">
-                      {result.packingSuggestions.map((item: string, i: number) => (
-                        <Badge key={i} variant="outline" className="text-xs">{item}</Badge>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-              )}
-
-              <Button size="lg" className="w-full" onClick={handleSaveTrip} disabled={createTrip.isPending}>
-                <Plus className="h-5 w-5 mr-2" />
-                {createTrip.isPending ? "Saving..." : "Save This Trip"}
-              </Button>
-            </div>
+          {status === "saving" && (
+            <Card className="border-primary/20 bg-primary/5 h-full">
+              <CardContent className="py-16 text-center flex flex-col items-center justify-center h-full">
+                <Loader2 className="h-12 w-12 mb-4 animate-spin text-primary" />
+                <p className="font-semibold text-lg">Saving your trip...</p>
+                <p className="text-muted-foreground text-sm mt-1">Almost there — setting up your itinerary builder.</p>
+              </CardContent>
+            </Card>
           )}
 
-          {!result && !generateTrip.isPending && (
+          {status === "idle" && (
             <Card className="border-dashed h-full min-h-64">
               <CardContent className="py-16 text-center text-muted-foreground h-full flex flex-col items-center justify-center">
                 <Sparkles className="h-14 w-14 mx-auto mb-4 opacity-20" />
-                <p className="font-medium text-lg">Your AI itinerary will appear here</p>
-                <p className="text-sm mt-1 max-w-xs">Fill in your preferences and click Generate to create a personalized travel plan.</p>
+                <p className="font-medium text-lg">Your trip will be created instantly</p>
+                <p className="text-sm mt-1 max-w-xs">Fill in your preferences and click Generate — your trip will be saved automatically and you'll land in the itinerary builder.</p>
+                <div className="mt-6 flex flex-col gap-2 text-xs text-left max-w-xs w-full">
+                  {[
+                    { icon: MapPin, text: "AI plans your day-by-day route" },
+                    { icon: IndianRupee, text: "Budget breakdown per day" },
+                    { icon: Package, text: "Packing list included" },
+                    { icon: Route, text: "Optimised city order" },
+                    { icon: Calendar, text: "Saved directly to your trips" },
+                  ].map(({ icon: Icon, text }) => (
+                    <div key={text} className="flex items-center gap-2 text-muted-foreground">
+                      <Icon className="h-3.5 w-3.5 text-primary shrink-0" />
+                      {text}
+                    </div>
+                  ))}
+                </div>
               </CardContent>
             </Card>
           )}
